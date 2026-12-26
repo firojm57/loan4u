@@ -160,7 +160,7 @@ p { color: var(--muted); }
 .footer p + p, .footer address + p { margin-top: .75rem; }
 .footer-contact { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-bottom: 1.25rem; }
 .footer-contact a { display: inline-flex; align-items: center; gap: .45rem; color: #fff; font-weight: 600; }
-.footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+.footer .footer-meta { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .1); }
 .footer-meta a { color: #fff; }
 
 .wa-float {
