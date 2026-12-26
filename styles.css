@@ -84,20 +84,17 @@ p { color: var(--muted); }
 .hero-points li { display: flex; align-items: flex-start; gap: .45rem; }
 .hero-points .ic { color: var(--green); margin-top: .15em; }
 
-.profile { position: relative; isolation: isolate; max-width: 300px; margin-inline: auto; }
+.profile { max-width: 300px; margin-inline: auto; }
 .profile img { border-radius: 24px; border: 6px solid #fff; box-shadow: 0 24px 48px rgba(30, 27, 75, .16); }
 .profile figcaption {
-  position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: .9rem 1.1rem;
-  border-radius: 14px; background: rgba(255, 255, 255, .95); box-shadow: var(--shadow);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 1rem; padding: .9rem 1rem .9rem 1.1rem; border-radius: 16px; background: #fff; box-shadow: var(--shadow);
 }
-.profile figcaption strong { display: block; color: var(--navy); font-size: 1.05rem; }
-.profile figcaption span { color: var(--muted); font-size: .9rem; }
-.profile-badge {
-  position: absolute; top: 1.25rem; left: 1.25rem; padding: .6rem .9rem;
-  border-radius: 14px; background: var(--navy); color: #fff; box-shadow: var(--shadow);
-}
-.profile-badge strong { display: block; font-size: 1.3rem; }
-.profile-badge span { font-size: .8rem; opacity: .85; }
+.profile-name strong { display: block; color: var(--navy); font-size: 1.05rem; }
+.profile-name span { color: var(--muted); font-size: .85rem; }
+.profile-badge { flex-shrink: 0; padding: .45rem .8rem; border-radius: 12px; background: var(--navy); color: #fff; text-align: center; }
+.profile-badge strong { display: block; font-size: 1.05rem; }
+.profile-badge span { font-size: .7rem; opacity: .85; }
 
 /* Partners */
 .partners { padding: 2rem 0; border-block: 1px solid var(--line); background: #fff; }
