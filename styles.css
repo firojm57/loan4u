@@ -1,10 +1,10 @@
 :root {
   --navy: #1e1b4b;
-  --navy-2: #312e81;
   --accent: #4338ca;
   --accent-dark: #3730a3;
   --accent-soft: #eef2ff;
   --accent-light: #a5b4fc; /* accent on dark backgrounds */
+  --on-dark: #c7c6e6; /* body text on dark backgrounds */
   --green: #1f9d55;
   --text: #1e293b;
   --muted: #5b6475;
@@ -140,9 +140,9 @@ p { color: var(--muted); }
 .note strong { color: var(--navy); }
 
 /* Steps */
-.section-dark { background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
+.section-dark, .cta { background: var(--navy); }
 .section-dark h2, .section-dark h3 { color: #fff; }
-.section-dark p:not(.eyebrow) { color: #c7d2e0; }
+.section-dark p:not(.eyebrow) { color: var(--on-dark); }
 .section-dark .eyebrow, .steps li::before, .profile-badge strong { color: var(--accent-light); }
 .steps { counter-reset: step; }
 .steps li {
@@ -165,19 +165,21 @@ p { color: var(--muted); }
 .facts dd { font-size: .9rem; color: var(--muted); }
 
 /* CTA */
-.cta { padding: 3rem 0; background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
+.cta { padding: 3rem 0; border-top: 1px solid rgba(255, 255, 255, .08); }
 .cta-inner { display: grid; gap: 1.5rem; align-items: center; }
 .cta h2 { color: #fff; margin-bottom: .5rem; }
-.cta p { color: #c7d2e0; }
+.cta p { color: var(--on-dark); }
+.cta .btn-primary { background: #fff; color: var(--navy); box-shadow: none; }
+.cta .btn-primary:hover { background: var(--accent-soft); }
 .cta .btn-outline { color: #fff; }
 .cta .btn-outline:hover { background: rgba(255, 255, 255, .08); }
 
 /* Footer */
-.footer { padding: 2.5rem 0 6rem; background: #13112f; font-size: .85rem; }
+.footer { padding: 2.5rem 0 6rem; background: var(--navy); border-top: 1px solid rgba(255, 255, 255, .08); font-size: .85rem; }
 .footer .brand { color: #fff; display: inline-block; margin-bottom: 1rem; }
-.footer p, .footer address { color: #9fb0c6; font-style: normal; max-width: 90ch; }
+.footer .b4, .footer .bu { color: var(--accent-light); }
+.footer p, .footer address { color: var(--on-dark); font-style: normal; max-width: 90ch; }
 .footer p + p, .footer address + p { margin-top: .75rem; }
-.footer strong { color: #d6deea; }
 
 .wa-float {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 20;
