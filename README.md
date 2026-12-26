@@ -1,6 +1,6 @@
-# Loan4u
+# Loan4U
 
-One-page site for Loan4u, the loan consultancy run by Naushad Shaikh. Plain HTML, CSS and JS with no build step, served by GitHub Pages.
+One-page site for Loan4U, the loan consultancy run by Naushad Shaikh. Plain HTML, CSS and JS with no build step, served by GitHub Pages.
 
 ## Edit
 

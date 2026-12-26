@@ -80,10 +80,9 @@ p { color: var(--muted); }
 .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
 .hero h1 { font-size: clamp(2rem, 7vw, 3.6rem); font-weight: 800; margin-bottom: 1rem; }
 .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--navy-soft) 62%); }
-.lead { font-size: 1.05rem; max-width: 34rem; margin-bottom: 1.5rem; }
-.hero-points { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.5rem; font-size: .95rem; font-weight: 600; color: var(--navy); }
-.hero-points li { display: flex; align-items: center; gap: .45rem; }
-.hero-points .ic { color: var(--green); }
+.hero-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1rem; margin-bottom: 1.75rem; font-size: .9rem; font-weight: 600; color: var(--navy); }
+.hero-points li { display: flex; align-items: flex-start; gap: .45rem; }
+.hero-points .ic { color: var(--green); margin-top: .15em; }
 
 .profile { position: relative; isolation: isolate; max-width: 300px; margin-inline: auto; }
 .profile img { border-radius: 24px; border: 6px solid #fff; box-shadow: 0 24px 48px rgba(30, 27, 75, .16); }
@@ -117,39 +116,25 @@ p { color: var(--muted); }
 
 /* Sections */
 .section { padding: 3.25rem 0; }
-.section-tint { background: var(--tint); }
 .section-head { max-width: 40rem; margin-bottom: 1.75rem; }
 .section-head p:not(.eyebrow) { margin-top: .6rem; }
 
 .grid { display: grid; gap: .75rem; }
 .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
-.card, .feature, .why {
+.card, .why {
   padding: 1.1rem; border-radius: var(--radius); background: #fff;
   border: 1px solid var(--line); transition: transform .25s, box-shadow .25s, border-color .25s;
 }
-.card:hover, .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
-.feature { padding: 1.25rem; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; }
-.feature .ic-lg { grid-row: span 2; margin: 0; }
-.card p, .why p, .steps p { font-size: .875rem; line-height: 1.5; }
-.why { background: var(--tint); border-color: transparent; }
-.note { margin-top: 1.5rem; text-align: center; font-size: .95rem; }
-.note strong { color: var(--navy); }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+.card p, .why p { font-size: .875rem; line-height: 1.5; }
 
-/* Steps */
+/* Dark sections */
 .section-dark, .cta { background: var(--navy); }
 .section-dark h2, .section-dark h3 { color: #fff; }
 .section-dark p:not(.eyebrow) { color: var(--on-dark); }
 .section-dark .eyebrow { color: var(--on-dark); }
-.steps { counter-reset: step; }
-.steps li {
-  counter-increment: step; padding: 1.1rem; border-radius: var(--radius);
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
-}
-.steps li::before {
-  content: "0" counter(step); display: block; margin-bottom: .5rem;
-  font-size: 1.5rem; font-weight: 800;
-  color: #fff; opacity: .55;
-}
+.why { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); }
+.why .ic-lg { background: rgba(255, 255, 255, .1); color: #fff; }
 
 /* About */
 .about { display: grid; gap: 3rem; align-items: center; }
@@ -200,7 +185,6 @@ p { color: var(--muted); }
 }
 
 @media (min-width: 640px) {
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .actions .btn { flex: 0 0 auto; }
 }
 
@@ -210,15 +194,13 @@ p { color: var(--muted); }
   h3 { font-size: 1.1rem; }
   .nav { height: 4.5rem; }
   .hero { padding: 4rem 0 5.5rem; }
-  .lead { font-size: 1.125rem; margin-bottom: 2rem; }
+  .hero-points { font-size: .95rem; margin-bottom: 2rem; }
   .profile { max-width: 380px; }
   .section { padding: 5.5rem 0; }
   .section-head { margin-bottom: 3rem; }
   .grid { gap: 1.25rem; }
-  .card, .why, .steps li { padding: 1.75rem; }
-  .feature { padding: 2.25rem; display: block; }
-  .feature .ic-lg { margin-bottom: 1.1rem; }
-  .card p, .why p, .steps p { font-size: 1rem; line-height: 1.65; }
+  .card, .why { padding: 1.75rem; }
+  .card p, .why p { font-size: 1rem; line-height: 1.65; }
   .ic-lg { width: 3rem; height: 3rem; padding: .7rem; margin-bottom: 1.1rem; }
   .partners { padding: 2.5rem 0; }
   .partner-strip { mask-image: none; }
