@@ -44,14 +44,22 @@ const reveal = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
 
-// Meteor: rests top left with a heartbeat, flies along a dip-then-climb path as the page scrolls, lands when scrolling stops.
+// Partner logos loop on phones: a hidden copy of the list makes the scroll seamless.
+const partners = document.querySelector('.partner-list');
+const copy = partners.cloneNode(true);
+copy.setAttribute('aria-hidden', 'true');
+partners.after(copy);
+
+// Meteor: rests top left with a heartbeat, glides along a dip-then-climb path as the page scrolls, lands when scrolling stops.
 const meteor = document.querySelector('.meteor');
 const trailCanvas = document.querySelector('.meteor-trail');
 const ctx = trailCanvas.getContext('2d');
 const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+const GLOW = getComputedStyle(document.documentElement).getPropertyValue('--glow').trim();
 const CHART = [[0, 0], [0.12, 0.35], [0.22, 0.25], [0.34, 0.7], [0.46, 1], [0.58, 0.65], [0.68, 0.8], [0.8, 0.35], [0.9, 0.45], [1, 0.05]];
 const TRAIL = 24;
-let path = [], lens = [], trail = [], cur = 0, goal = 0, frame = null;
+const STIFFNESS = 30, DAMPING = 2 * Math.sqrt(STIFFNESS); // critically damped spring: eases in and out, never overshoots
+let path = [], lens = [], trail = [], pos = 0, vel = 0, goal = 0, last = 0, frame = null, size = '';
 
 const progress = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
@@ -68,11 +76,11 @@ const pointAt = p => {
 };
 
 const drawTrail = () => {
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  ctx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
   ctx.lineCap = 'round';
   for (let i = 1; i < trail.length; i++) {
     const t = i / trail.length;
-    ctx.strokeStyle = `rgba(242, 140, 40, ${t * 0.8})`;
+    ctx.strokeStyle = `rgba(${GLOW}, ${t * 0.8})`;
     ctx.lineWidth = 1 + t * 5;
     ctx.beginPath();
     ctx.moveTo(...trail[i - 1]);
@@ -81,15 +89,21 @@ const drawTrail = () => {
   }
 };
 
-const tick = () => {
-  cur += smooth ? (goal - cur) * 0.08 : goal - cur;
-  if (Math.abs(goal - cur) < 0.0005) cur = goal;
-  const head = pointAt(cur);
+const tick = now => {
+  const dt = Math.min((now - last) / 1000, 1 / 30);
+  last = now;
+  if (smooth) {
+    vel += (STIFFNESS * (goal - pos) - DAMPING * vel) * dt;
+    pos += vel * dt;
+  } else pos = goal;
+  const landed = Math.abs(goal - pos) < 1e-4 && Math.abs(vel) < 1e-3;
+  if (landed) { pos = goal; vel = 0; }
+  const head = pointAt(pos);
   meteor.style.transform = `translate(${head[0]}px, ${head[1]}px)`;
-  if (cur !== goal) trail.push(head);
-  if (trail.length > TRAIL || (cur === goal && trail.length)) trail.shift();
+  if (!landed) trail.push(head);
+  if (trail.length > TRAIL || (landed && trail.length)) trail.shift();
   drawTrail();
-  if (cur === goal && !trail.length) {
+  if (landed && !trail.length) {
     frame = null;
     meteor.classList.add('beat');
     return;
@@ -98,24 +112,30 @@ const tick = () => {
 };
 const fly = () => {
   goal = progress();
+  if (frame) return;
   meteor.classList.remove('beat');
-  frame ??= requestAnimationFrame(tick);
+  last = performance.now();
+  frame = requestAnimationFrame(tick);
 };
 
+// Phones resize the window as the address bar hides on scroll; rebuild only when the usable area really changes.
 const layout = () => {
+  const w = innerWidth, h = document.documentElement.clientHeight;
+  if (size === `${w}x${h}`) return;
+  size = `${w}x${h}`;
   const dpr = devicePixelRatio || 1;
-  trailCanvas.width = innerWidth * dpr;
-  trailCanvas.height = innerHeight * dpr;
+  trailCanvas.width = w * dpr;
+  trailCanvas.height = trailCanvas.clientHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const top = header.offsetHeight + 18, bottom = innerHeight - 110, left = 18, right = innerWidth - 18;
+  const top = header.offsetHeight + 18, bottom = h - 110, left = 18, right = w - 18;
   path = CHART.map(([x, y]) => [left + (right - left) * x, top + (bottom - top) * y]);
   lens = path.map((p, i) => (i ? Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]) : 0));
   lens.forEach((_, i) => { if (i) lens[i] += lens[i - 1]; });
   trail = [];
-  cur = goal = progress();
   fly();
 };
 
 addEventListener('scroll', fly, { passive: true });
 addEventListener('resize', layout);
+pos = goal = progress();
 layout();
