@@ -50,7 +50,7 @@ const line = growth.querySelector('.growth-line');
 const dot = growth.querySelector('.growth-dot');
 const sections = [...document.querySelectorAll('main > section')];
 const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches;
-const PAD = 10;
+const PAD = 8;
 let pts = [], lens = [], cur = 0, target = 0, settled = false, frame = null, settleTimer;
 
 const draw = len => {
@@ -103,7 +103,7 @@ const layout = () => {
   const last = sections.length - 1;
   growth.setAttribute('viewBox', `0 0 ${w} ${h}`);
   pts = sections.map((_, i) => {
-    const rise = i / last - (i % 2 && i < last ? 0.12 : 0); // upward trend with small dips
+    const rise = (i / last) ** 1.3 - (i % 2 && i < last ? 0.1 : 0); // upward trend with small dips
     return [PAD + (w - 2 * PAD) * i / last, h - PAD - (h - 2 * PAD) * Math.max(0, rise)];
   });
   lens = pts.map((p, i) => (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0));
