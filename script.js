@@ -16,7 +16,13 @@ const fill = {
 };
 
 document.querySelectorAll('[data-contact]').forEach(el => fill[el.dataset.contact](el));
-document.getElementById('year').textContent = new Date().getFullYear();
+
+const STARTED = new Date(2011, 7, 8); // 8 Aug 2011: experience is counted in full years from this date
+const now = new Date();
+const years = now.getFullYear() - STARTED.getFullYear()
+  - (now < new Date(now.getFullYear(), STARTED.getMonth(), STARTED.getDate()) ? 1 : 0);
+document.querySelectorAll('[data-years]').forEach(el => { el.textContent = years; });
+document.getElementById('year').textContent = now.getFullYear();
 
 const toggle = document.querySelector('.nav-toggle');
 const menu = document.getElementById('menu');

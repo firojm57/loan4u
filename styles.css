@@ -64,7 +64,7 @@ a { color: inherit; }
   text-align: center;
 }
 .stats strong { display: block; font-size: 1.4rem; color: var(--navy); }
-.stats span { color: var(--muted); font-size: .95rem; }
+.stats div > span { color: var(--muted); font-size: .95rem; }
 
 /* Sections */
 .section { padding: 4.5rem 0; }
