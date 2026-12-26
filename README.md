@@ -1,16 +1,18 @@
 # Loan4u
 
-One-page portfolio site for Loan4u, a loan consultancy run by Naushad Shaikh. Plain HTML, CSS and JS with no build step, served by GitHub Pages.
+One-page site for Loan4u, the loan consultancy run by Naushad Shaikh. Plain HTML, CSS and JS with no build step, served by GitHub Pages.
 
 ## Edit
 
-- Contact details and the registration line: the `CONTACT` object at the top of `script.js`.
-- Text: `index.html`. Colours: the variables at the top of `styles.css`.
+- Contact details, registration line and the experience start date: top of `script.js`. An empty value hides everything that uses it.
+- Text: `index.html`. Colours and fonts: variables at the top of `styles.css`.
+- Photo: `assets/naushad.webp` and `assets/naushad.jpg` (640x800).
+- After changing CSS or JS, bump the `?v=` number on their links in `index.html` so browsers fetch the new file.
 
 ## Run locally
 
-Open `index.html` in a browser, or run `python3 -m http.server` and visit http://localhost:8000.
+`python3 -m http.server` and visit http://localhost:8000.
 
 ## Deploy
 
-Settings → Pages → Deploy from a branch → `main` / root. Every push to `main` updates the site.
+Every push to `main` updates https://firojm57.github.io/loan4u/.
