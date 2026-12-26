@@ -21,7 +21,7 @@ const STARTED = new Date(2011, 7, 8); // 8 Aug 2011: experience is counted in fu
 const now = new Date();
 const years = now.getFullYear() - STARTED.getFullYear()
   - (now < new Date(now.getFullYear(), STARTED.getMonth(), STARTED.getDate()) ? 1 : 0);
-document.querySelectorAll('[data-years]').forEach(el => { el.textContent = years; });
+document.querySelectorAll('[data-years]').forEach(el => { el.textContent = `${years} years`; });
 document.getElementById('year').textContent = now.getFullYear();
 
 const toggle = document.querySelector('.nav-toggle');
