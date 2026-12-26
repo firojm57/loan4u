@@ -161,6 +161,8 @@ p { color: var(--muted); }
 .footer .brand { color: #fff; display: inline-block; margin-bottom: 1rem; }
 .footer p, .footer address { color: var(--on-dark); font-style: normal; max-width: 90ch; }
 .footer p + p, .footer address + p { margin-top: .75rem; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-bottom: 1.25rem; }
+.footer-contact a { display: inline-flex; align-items: center; gap: .45rem; color: #fff; font-weight: 600; }
 
 .wa-float {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 20;
@@ -214,5 +216,4 @@ p { color: var(--muted); }
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
   .about { grid-template-columns: .8fr 1.2fr; gap: 4rem; }
   .about-photo { display: block; max-width: 360px; }
-  .cta-inner { grid-template-columns: 1fr auto; }
 }

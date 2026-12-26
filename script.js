@@ -2,7 +2,7 @@
 const CONTACT = {
   phone: '+91 96739 91917',
   whatsapp: '919673991917', // country code + number, digits only
-  email: '',
+  email: 'getplloan@gmail.com',
   address: '',
   registration: '', // e.g. "DSA code: ..." for partner banks
 };
