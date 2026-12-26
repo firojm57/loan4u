@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,10 +58,18 @@
         <li><a href="#loans">Loans</a></li>
         <li><a href="#process">How it works</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#faq">FAQ</a></li>
         <li><a class="btn btn-primary btn-sm" data-contact="phone"><svg class="ic"><use href="#i-phone"/></svg>Call now</a></li>
       </ul>
     </nav>
+    <div class="container">
+      <svg class="growth" aria-hidden="true">
+        <defs><linearGradient id="growth-grad"><stop offset="0" stop-color="#f28c28"/><stop offset="1" stop-color="#1f9d55"/></linearGradient></defs>
+        <polyline class="growth-track"/>
+        <g class="growth-marks"></g>
+        <polyline class="growth-line"/>
+        <g class="growth-dot"><circle class="growth-halo" r="9"/><circle class="growth-core" r="4"/></g>
+      </svg>
+    </div>
   </header>
 
   <main id="top">
@@ -100,12 +108,12 @@
       <div class="container">
         <p class="partners-title">Lenders we work with</p>
         <ul class="partner-list">
-          <li>HDFC Bank</li>
-          <li>ICICI Bank</li>
-          <li>State Bank of India</li>
-          <li>Axis Bank</li>
-          <li>Kotak Mahindra Bank</li>
-          <li class="more">and other banks &amp; NBFCs</li>
+          <li><img src="assets/banks/hdfc.svg" width="40" height="40" alt="" loading="lazy">HDFC Bank</li>
+          <li><img src="assets/banks/icici.svg" width="40" height="40" alt="" loading="lazy">ICICI Bank</li>
+          <li><img src="assets/banks/sbi.svg" width="40" height="40" alt="" loading="lazy">State Bank of India</li>
+          <li><img src="assets/banks/axis.svg" width="40" height="40" alt="" loading="lazy">Axis Bank</li>
+          <li><img src="assets/banks/kotak.svg" width="40" height="40" alt="" loading="lazy">Kotak Mahindra Bank</li>
+          <li class="more">+ other banks &amp; NBFCs</li>
         </ul>
       </div>
     </section>
@@ -118,12 +126,12 @@
           <p>Tell us what you need. We find lenders that suit your profile and help you apply.</p>
         </header>
         <div class="grid grid-3">
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-user"/></svg><h3>Personal loan</h3><p>For planned expenses, emergencies or bringing smaller debts together.</p></article>
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-home"/></svg><h3>Home loan</h3><p>Buy, build or renovate your home, with lender offers compared side by side.</p></article>
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-briefcase"/></svg><h3>Business loan</h3><p>Working capital or funds to grow, for business owners and the self-employed.</p></article>
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-building"/></svg><h3>Loan against property</h3><p>Raise funds against residential or commercial property you own.</p></article>
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-car"/></svg><h3>Car loan</h3><p>Finance a new or pre-owned car with a tenure that fits your budget.</p></article>
-          <article class="card reveal"><svg class="ic-lg"><use href="#i-scooter"/></svg><h3>Two-wheeler loan</h3><p>Finance your next bike or scooter with simple paperwork.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-user"/></svg><h3>Personal loan</h3><p>Planned expenses, emergencies or debt consolidation.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-home"/></svg><h3>Home loan</h3><p>Buy, build or renovate your home.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-briefcase"/></svg><h3>Business loan</h3><p>Working capital or funds to grow.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-building"/></svg><h3>Loan against property</h3><p>Funds against property you own.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-car"/></svg><h3>Car loan</h3><p>New or pre-owned car finance.</p></article>
+          <article class="card reveal"><svg class="ic-lg"><use href="#i-scooter"/></svg><h3>Two-wheeler loan</h3><p>Your next bike or scooter.</p></article>
         </div>
         <p class="note">Loan amounts up to <strong>&#8377;1 crore</strong>, depending on the lender and your eligibility.</p>
       </div>
@@ -134,12 +142,12 @@
         <article class="feature reveal">
           <svg class="ic-lg"><use href="#i-swap"/></svg>
           <h3>Loan rebalancing</h3>
-          <p>Already paying a loan? If your EMI or rate feels high, we check whether moving it to another lender, or restructuring it, could work better for you. Any switch depends on the new lender's approval and charges.</p>
+          <p>Paying a high EMI or rate? We check whether moving or restructuring your loan could work better. Any switch depends on the new lender's approval and charges.</p>
         </article>
         <article class="feature reveal">
           <svg class="ic-lg"><use href="#i-chat"/></svg>
           <h3>Loan advisory</h3>
-          <p>Understand your eligibility, EMI, charges and document list before you apply, so there are no surprises later and you choose with confidence.</p>
+          <p>Know your eligibility, EMI, charges and documents before you apply, so there are no surprises.</p>
         </article>
       </div>
     </section>
@@ -151,10 +159,10 @@
           <h2>Experience that saves you time</h2>
         </header>
         <div class="grid grid-4">
-          <div class="why reveal"><svg class="ic-lg"><use href="#i-layers"/></svg><h3>Many lenders, one contact</h3><p>No visiting branch after branch. We compare options across banks and NBFCs for you.</p></div>
-          <div class="why reveal"><svg class="ic-lg"><use href="#i-list"/></svg><h3>Clear document checklist</h3><p>Know exactly what the lender needs, so your file goes in complete.</p></div>
-          <div class="why reveal"><svg class="ic-lg"><use href="#i-flag"/></svg><h3>Support to the finish</h3><p>We follow up with the lender and keep you updated until a decision is made.</p></div>
-          <div class="why reveal"><svg class="ic-lg"><use href="#i-map"/></svg><h3>Pan India service</h3><p>Wherever you are, we work with you over phone and WhatsApp.</p></div>
+          <div class="why reveal"><svg class="ic-lg"><use href="#i-layers"/></svg><h3>Many lenders, one contact</h3><p>Banks and NBFCs compared through one person.</p></div>
+          <div class="why reveal"><svg class="ic-lg"><use href="#i-list"/></svg><h3>Clear document checklist</h3><p>Your file goes in complete the first time.</p></div>
+          <div class="why reveal"><svg class="ic-lg"><use href="#i-flag"/></svg><h3>Support to the finish</h3><p>We follow up until the lender decides.</p></div>
+          <div class="why reveal"><svg class="ic-lg"><use href="#i-map"/></svg><h3>Pan India service</h3><p>Phone and WhatsApp, wherever you are.</p></div>
         </div>
       </div>
     </section>
@@ -166,10 +174,10 @@
           <h2>Four simple steps</h2>
         </header>
         <ol class="grid grid-4 steps">
-          <li class="reveal"><h3>Talk to us</h3><p>Call or WhatsApp with the loan you need and a few basic details.</p></li>
-          <li class="reveal"><h3>Compare offers</h3><p>We check your eligibility and shortlist suitable lenders.</p></li>
-          <li class="reveal"><h3>Apply with support</h3><p>We help you prepare documents and submit your application.</p></li>
-          <li class="reveal"><h3>Lender decision</h3><p>The lender assesses your file and decides. On approval, the lender disburses the loan.</p></li>
+          <li class="reveal"><h3>Talk to us</h3><p>Call or WhatsApp with what you need.</p></li>
+          <li class="reveal"><h3>Compare offers</h3><p>We check eligibility and shortlist lenders.</p></li>
+          <li class="reveal"><h3>Apply with support</h3><p>We help prepare and submit your documents.</p></li>
+          <li class="reveal"><h3>Lender decision</h3><p>The lender assesses, decides and disburses.</p></li>
         </ol>
       </div>
     </section>
@@ -196,19 +204,6 @@
       </div>
     </section>
 
-    <section id="faq" class="section section-tint">
-      <div class="container faq">
-        <header class="section-head reveal">
-          <p class="eyebrow">FAQ</p>
-          <h2>Good to know</h2>
-        </header>
-        <details class="reveal"><summary>Is Loan4u a bank or a lender?</summary><p>No. Loan4u is a loan consultancy. Loans are offered and approved by banks and NBFCs. We help you find the right one and apply.</p></details>
-        <details class="reveal"><summary>Can you guarantee approval or a particular interest rate?</summary><p>No. Approval, interest rate, loan amount and charges are decided by the lender based on your profile.</p></details>
-        <details class="reveal"><summary>Which documents will I need?</summary><p>It depends on the loan and the lender. After a short conversation, we share a checklist made for your case.</p></details>
-        <details class="reveal"><summary>Do you work outside my city?</summary><p>Yes. We serve customers across India over phone and WhatsApp.</p></details>
-      </div>
-    </section>
-
     <section id="contact" class="cta">
       <div class="container cta-inner reveal">
         <div>
@@ -230,7 +225,7 @@
       <address data-contact="address"></address>
       <p><strong>Disclaimer:</strong> Loan4u is a loan consultancy. We are not a bank or NBFC and do not lend money. All loans are offered by partner banks and financial institutions and are subject to their credit assessment, terms and approval. Interest rates, fees, loan amounts and eligibility are decided by the lender. We do not guarantee loan approval, interest rates or amounts. Our services do not include investment advice.</p>
       <p data-contact="registration"></p>
-      <p>Bank names are trademarks of their respective owners.</p>
+      <p>Bank names and logos are trademarks of their respective owners.</p>
       <p>&copy; <span id="year"></span> Loan4u. All rights reserved.</p>
     </div>
   </footer>

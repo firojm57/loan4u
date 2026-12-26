@@ -8,6 +8,7 @@ One-page site for Loan4u, the loan consultancy run by Naushad Shaikh. Plain HTML
 - Text: `index.html`. Colours and fonts: variables at the top of `styles.css`.
 - Photo: `assets/naushad.webp` and `assets/naushad.jpg` (640x800).
 - After changing CSS or JS, bump the `?v=` number on their links in `index.html` so browsers fetch the new file.
+- Partner bank logos live in `assets/banks/` (see its README for source and licence).
 
 ## Run locally
 
