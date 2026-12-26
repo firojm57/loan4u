@@ -44,80 +44,78 @@ const reveal = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
 
-// Growth line: one milestone per section. The dot follows the scroll, then settles on the nearest milestone.
-const growth = document.querySelector('.growth');
-const line = growth.querySelector('.growth-line');
-const dot = growth.querySelector('.growth-dot');
-const sections = [...document.querySelectorAll('main > section')];
+// Meteor: rests top left with a heartbeat, flies along a dip-then-climb path as the page scrolls, lands when scrolling stops.
+const meteor = document.querySelector('.meteor');
+const trailCanvas = document.querySelector('.meteor-trail');
+const ctx = trailCanvas.getContext('2d');
 const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches;
-const PAD = 8;
-let pts = [], lens = [], cur = 0, target = 0, settled = false, frame = null, settleTimer;
+const CHART = [[0, 0], [0.12, 0.35], [0.22, 0.25], [0.34, 0.7], [0.46, 1], [0.58, 0.65], [0.68, 0.8], [0.8, 0.35], [0.9, 0.45], [1, 0.05]];
+const TRAIL = 24;
+let path = [], lens = [], trail = [], cur = 0, goal = 0, frame = null;
 
-const draw = len => {
-  line.style.strokeDashoffset = lens.at(-1) - len;
+const progress = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+};
+
+const pointAt = p => {
+  const len = p * lens.at(-1);
   let i = 0;
   while (i < lens.length - 2 && lens[i + 1] < len) i++;
   const f = (len - lens[i]) / (lens[i + 1] - lens[i]);
-  const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
-  dot.setAttribute('transform', `translate(${x0 + (x1 - x0) * f} ${y0 + (y1 - y0) * f})`);
+  const [x0, y0] = path[i], [x1, y1] = path[i + 1];
+  return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
+};
+
+const drawTrail = () => {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  ctx.lineCap = 'round';
+  for (let i = 1; i < trail.length; i++) {
+    const t = i / trail.length;
+    ctx.strokeStyle = `rgba(242, 140, 40, ${t * 0.8})`;
+    ctx.lineWidth = 1 + t * 5;
+    ctx.beginPath();
+    ctx.moveTo(...trail[i - 1]);
+    ctx.lineTo(...trail[i]);
+    ctx.stroke();
+  }
 };
 
 const tick = () => {
-  cur += smooth ? (target - cur) * 0.12 : target - cur;
-  if (Math.abs(target - cur) < 0.3) cur = target;
-  draw(cur);
-  frame = cur === target ? null : requestAnimationFrame(tick);
-  if (!frame && settled) dot.classList.add('rest');
+  cur += smooth ? (goal - cur) * 0.08 : goal - cur;
+  if (Math.abs(goal - cur) < 0.0005) cur = goal;
+  const head = pointAt(cur);
+  meteor.style.transform = `translate(${head[0]}px, ${head[1]}px)`;
+  if (cur !== goal) trail.push(head);
+  if (trail.length > TRAIL || (cur === goal && trail.length)) trail.shift();
+  drawTrail();
+  if (cur === goal && !trail.length) {
+    frame = null;
+    meteor.classList.add('beat');
+    return;
+  }
+  frame = requestAnimationFrame(tick);
 };
-const animate = () => { frame ??= requestAnimationFrame(tick); };
-
-const scrollTarget = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const tops = sections.map(s => Math.min(s.offsetTop, max));
-  const last = tops.length - 1;
-  tops[last] = max;
-  let i = 0;
-  while (i < last && tops[i + 1] <= scrollY) i++;
-  if (i === last) return lens[last];
-  const f = Math.max(0, (scrollY - tops[i]) / (tops[i + 1] - tops[i]));
-  return lens[i] + f * (lens[i + 1] - lens[i]);
-};
-
-const settle = () => {
-  target = lens.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a));
-  settled = true;
-  animate();
-};
-
-const follow = () => {
-  settled = false;
-  dot.classList.remove('rest');
-  target = scrollTarget();
-  animate();
-  clearTimeout(settleTimer);
-  settleTimer = setTimeout(settle, 160);
+const fly = () => {
+  goal = progress();
+  meteor.classList.remove('beat');
+  frame ??= requestAnimationFrame(tick);
 };
 
 const layout = () => {
-  const { width: w, height: h } = growth.getBoundingClientRect();
-  const last = sections.length - 1;
-  growth.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  pts = sections.map((_, i) => {
-    const rise = (i / last) ** 1.3 - (i % 2 && i < last ? 0.1 : 0); // upward trend with small dips
-    return [PAD + (w - 2 * PAD) * i / last, h - PAD - (h - 2 * PAD) * Math.max(0, rise)];
-  });
-  lens = pts.map((p, i) => (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0));
+  const dpr = devicePixelRatio || 1;
+  trailCanvas.width = innerWidth * dpr;
+  trailCanvas.height = innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const top = header.offsetHeight + 18, bottom = innerHeight - 110, left = 18, right = innerWidth - 18;
+  path = CHART.map(([x, y]) => [left + (right - left) * x, top + (bottom - top) * y]);
+  lens = path.map((p, i) => (i ? Math.hypot(p[0] - path[i - 1][0], p[1] - path[i - 1][1]) : 0));
   lens.forEach((_, i) => { if (i) lens[i] += lens[i - 1]; });
-  const points = pts.join(' ');
-  growth.querySelector('.growth-track').setAttribute('points', points);
-  line.setAttribute('points', points);
-  line.style.strokeDasharray = lens[last];
-  growth.querySelector('.growth-marks').innerHTML = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('');
-  cur = target = scrollTarget();
-  draw(cur);
-  settle();
+  trail = [];
+  cur = goal = progress();
+  fly();
 };
 
-addEventListener('scroll', follow, { passive: true });
+addEventListener('scroll', fly, { passive: true });
 addEventListener('resize', layout);
 layout();
